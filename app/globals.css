@@ -3,25 +3,141 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0e1a;
+  --foreground: #e6edf7;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: #0a0e1a;
+  color: #e6edf7;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(0, 212, 255, 0.08), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(255, 184, 0, 0.06), transparent 55%),
+    linear-gradient(180deg, #0a0e1a 0%, #07091a 100%);
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.18);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.35);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Glassmorphism panel */
+  .glass {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 28, 46, 0.65) 0%,
+      rgba(13, 19, 34, 0.55) 100%
+    );
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(0, 212, 255, 0.14);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  .glass-strong {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 33, 54, 0.78) 0%,
+      rgba(13, 19, 34, 0.7) 100%
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(0, 212, 255, 0.22);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Neon glow text */
+  .glow-text-cyan {
+    color: #00d4ff;
+    text-shadow: 0 0 12px rgba(0, 212, 255, 0.6), 0 0 28px rgba(0, 212, 255, 0.25);
+  }
+  .glow-text-gold {
+    color: #ffb800;
+    text-shadow: 0 0 12px rgba(255, 184, 0, 0.55), 0 0 28px rgba(255, 184, 0, 0.2);
+  }
+  .glow-text-red {
+    color: #ff5e3a;
+    text-shadow: 0 0 10px rgba(255, 94, 58, 0.7);
+  }
+
+  .border-glow-cyan {
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+  }
+  .border-glow-gold {
+    border: 1px solid rgba(255, 184, 0, 0.45);
+    box-shadow: 0 0 20px rgba(255, 184, 0, 0.22);
+  }
+  .border-glow-red {
+    border: 1px solid rgba(255, 94, 58, 0.55);
+    box-shadow: 0 0 22px rgba(255, 94, 58, 0.3);
+  }
+
+  /* Background grid */
+  .bg-tech-grid {
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Shimmer bar */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 212, 255, 0.18) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.4s linear infinite;
+  }
+
+  /* Status dots */
+  .dot-online {
+    width: 8px;
+    height: 8px;
+    background: #22e3a3;
+    border-radius: 999px;
+    box-shadow: 0 0 0 0 rgba(34, 227, 163, 0.6);
+    animation: pulse-dot 2s ease-out infinite;
+  }
+  .dot-alert {
+    width: 8px;
+    height: 8px;
+    background: #ff5e3a;
+    border-radius: 999px;
+    animation: pulse-dot-red 1.2s ease-out infinite;
+  }
+
+  /* Mono digits for KPI */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
